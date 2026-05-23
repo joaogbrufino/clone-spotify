@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/mock_data.dart';
+import '../../widgets/promo_banner.dart';
+import '../playlist/liked_songs_screen.dart';
 import 'widgets/home_header.dart';
-import 'widgets/quick_access_grid.dart';
 import 'widgets/horizontal_section.dart';
+import 'widgets/quick_access_grid.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -17,7 +19,22 @@ class HomeScreen extends StatelessWidget {
           children: [
             const HomeHeader(),
             const SizedBox(height: 16),
-            QuickAccessGrid(items: MockData.quickAccess),
+            QuickAccessGrid(
+              items: MockData.quickAccess,
+              onItemTap: (playlist) {
+                if (playlist.title == 'Músicas Curtidas') {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const LikedSongsScreen(),
+                    ),
+                  );
+                }
+              },
+            ),
+            const SizedBox(height: 24),
+            const PromoBanner(
+              imageAsset: 'assets/images/banner.webp',
+            ),
             const SizedBox(height: 24),
             HorizontalSection(
               title: 'Pré-salve os próximos lançamentos',

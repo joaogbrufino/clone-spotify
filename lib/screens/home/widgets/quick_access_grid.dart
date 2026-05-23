@@ -4,7 +4,13 @@ import 'quick_access_tile.dart';
 
 class QuickAccessGrid extends StatelessWidget {
   final List<Playlist> items;
-  const QuickAccessGrid({super.key, required this.items});
+  final void Function(Playlist playlist)? onItemTap;
+
+  const QuickAccessGrid({
+    super.key,
+    required this.items,
+    this.onItemTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +26,10 @@ class QuickAccessGrid extends StatelessWidget {
           crossAxisSpacing: 8,
           mainAxisSpacing: 8,
         ),
-        itemBuilder: (_, i) => QuickAccessTile(playlist: items[i]),
+        itemBuilder: (_, i) => QuickAccessTile(
+          playlist: items[i],
+          onTap: () => onItemTap?.call(items[i]),
+        ),
       ),
     );
   }
