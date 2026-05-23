@@ -4,13 +4,16 @@ import '../../../models/song.dart';
 
 class SongTile extends StatelessWidget {
   final Song song;
-  const SongTile({super.key, required this.song});
+  final VoidCallback? onTap;
+
+  const SongTile({super.key, required this.song, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final hasCover = song.coverUrl != null && song.coverUrl!.isNotEmpty;
 
     return ListTile(
+      onTap: onTap,
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(4),
         child: SizedBox(

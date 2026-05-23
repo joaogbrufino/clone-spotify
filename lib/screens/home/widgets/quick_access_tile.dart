@@ -14,6 +14,8 @@ class QuickAccessTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasCover = playlist.coverUrl.isNotEmpty;
+
     return Material(
       color: AppColors.card,
       borderRadius: BorderRadius.circular(6),
@@ -22,19 +24,22 @@ class QuickAccessTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         child: Row(
           children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: playlist.accentColor ?? AppColors.surface,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(6),
-                  bottomLeft: Radius.circular(6),
-                ),
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(6),
+                bottomLeft: Radius.circular(6),
               ),
-              child: playlist.accentColor != null
-                  ? const Icon(Icons.favorite, color: Colors.white)
-                  : const Icon(Icons.music_note, color: Colors.white54),
+              child: SizedBox(
+                width: 56,
+                height: 56,
+                child: hasCover
+                    ? Image.network(
+                        playlist.coverUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _fallback(),
+                      )
+                    : _fallback(),
+              ),
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -53,6 +58,15 @@ class QuickAccessTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _fallback() {
+    return Container(
+      color: playlist.accentColor ?? AppColors.surface,
+      child: playlist.accentColor != null
+          ? const Icon(Icons.favorite, color: Colors.white)
+          : const Icon(Icons.music_note, color: Colors.white54),
     );
   }
 }

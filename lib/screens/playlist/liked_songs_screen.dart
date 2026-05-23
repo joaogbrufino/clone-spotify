@@ -2,10 +2,19 @@ import 'package:flutter/material.dart';
 import '../../core/constants/mock_data.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/song.dart';
+import '../../services/player_service.dart';
 import 'widgets/song_tile.dart';
 
 class LikedSongsScreen extends StatelessWidget {
   const LikedSongsScreen({super.key});
+
+  void _playSongAt(int index, List<Song> songs) {
+    PlayerService.instance.play(
+      songs[index],
+      queue: songs,
+      contextName: 'Músicas Curtidas',
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +123,9 @@ class LikedSongsScreen extends StatelessWidget {
                         Icons.play_arrow,
                         color: Colors.black,
                       ),
-                      onPressed: () {},
+                      onPressed: songs.isEmpty
+                          ? null
+                          : () => _playSongAt(0, songs),
                     ),
                   ),
                 ],
@@ -123,7 +134,10 @@ class LikedSongsScreen extends StatelessWidget {
           ),
           SliverList.builder(
             itemCount: songs.length,
-            itemBuilder: (_, i) => SongTile(song: songs[i]),
+            itemBuilder: (_, i) => SongTile(
+              song: songs[i],
+              onTap: () => _playSongAt(i, songs),
+            ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 120)),
         ],

@@ -5,11 +5,13 @@ import 'album_card.dart';
 class HorizontalSection extends StatelessWidget {
   final String title;
   final List<Album> albums;
+  final void Function(Album album)? onAlbumTap;
 
   const HorizontalSection({
     super.key,
     required this.title,
     required this.albums,
+    this.onAlbumTap,
   });
 
   @override
@@ -36,7 +38,10 @@ class HorizontalSection extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: albums.length,
             separatorBuilder: (_, __) => const SizedBox(width: 12),
-            itemBuilder: (_, i) => AlbumCard(album: albums[i]),
+            itemBuilder: (_, i) => AlbumCard(
+              album: albums[i],
+              onTap: () => onAlbumTap?.call(albums[i]),
+            ),
           ),
         ),
       ],

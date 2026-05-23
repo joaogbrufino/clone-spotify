@@ -6,42 +6,150 @@ import '../../models/search_category.dart';
 import '../../models/song.dart';
 
 class MockData {
+  static const _nevermindCover =
+      'https://upload.wikimedia.org/wikipedia/en/b/b7/NirvanaNevermindalbumcover.jpg';
+  static const _operaCover =
+      'https://upload.wikimedia.org/wikipedia/en/4/4d/Queen_A_Night_At_The_Opera.png';
+  static const _hotelCover =
+      'https://upload.wikimedia.org/wikipedia/en/4/49/Hotelcalifornia.jpg';
+
+  static const _darkRedCover =
+      'https://cdn-images.dzcdn.net/images/cover/19e761f5efadd86098265258cb4e3615/0x1900-000000-80-0-0.jpg';
+  static const _forTheFirstTimeCover =
+      'https://akamai.sscdn.co/uploadfile/letras/albuns/f/2/8/b/574461492692160.jpg';
+  static const _heartShapedBoxCover =
+      'https://americanas.vtexassets.com/arquivos/ids/4272412-768-auto/7464572582_1_xlarge.webp?v=638751244351170000&quality=9';
+
+  static final Album nevermind = Album(
+    title: 'Nevermind',
+    artist: 'Nirvana',
+    coverUrl: _nevermindCover,
+    type: 'Álbum',
+    songs: [
+      Song(
+        title: 'Smells Like Teen Spirit',
+        artist: 'Nirvana',
+        coverUrl: _nevermindCover,
+      ),
+      Song(
+        title: 'Come As You Are',
+        artist: 'Nirvana',
+        coverUrl: _nevermindCover,
+      ),
+      Song(
+        title: 'Lithium',
+        artist: 'Nirvana',
+        coverUrl: _nevermindCover,
+      ),
+    ],
+  );
+
+  static final Album aNightAtTheOpera = Album(
+    title: 'A Night at the Opera',
+    artist: 'Queen',
+    coverUrl: _operaCover,
+    type: 'Álbum',
+    songs: [
+      Song(
+        title: 'Bohemian Rhapsody',
+        artist: 'Queen',
+        coverUrl: _operaCover,
+      ),
+      Song(
+        title: "You're My Best Friend",
+        artist: 'Queen',
+        coverUrl: _operaCover,
+      ),
+      Song(
+        title: 'Love of My Life',
+        artist: 'Queen',
+        coverUrl: _operaCover,
+      ),
+    ],
+  );
+
+  static final Album hotelCalifornia = Album(
+    title: 'Hotel California',
+    artist: 'Eagles',
+    coverUrl: _hotelCover,
+    type: 'Álbum',
+    songs: [
+      Song(
+        title: 'Hotel California',
+        artist: 'Eagles',
+        coverUrl: _hotelCover,
+      ),
+      Song(
+        title: 'New Kid in Town',
+        artist: 'Eagles',
+        coverUrl: _hotelCover,
+      ),
+      Song(
+        title: 'Life in the Fast Lane',
+        artist: 'Eagles',
+        coverUrl: _hotelCover,
+      ),
+    ],
+  );
+
+  static final List<Album> albums = [
+    nevermind,
+    aNightAtTheOpera,
+    hotelCalifornia,
+  ];
+
   static final List<Playlist> quickAccess = [
     Playlist(
       title: 'Músicas Curtidas',
       coverUrl: '',
       accentColor: const Color(0xFF7B4FCC),
     ),
-    Playlist(title: 'Música 1', coverUrl: ''),
-    Playlist(title: 'Música 2', coverUrl: ''),
-    Playlist(title: 'Música 3', coverUrl: ''),
-    Playlist(title: 'Música 4', coverUrl: ''),
+    Playlist(title: nevermind.title, coverUrl: _nevermindCover),
+    Playlist(title: aNightAtTheOpera.title, coverUrl: _operaCover),
+    Playlist(title: hotelCalifornia.title, coverUrl: _hotelCover),
   ];
 
-  static final List<Album> upcomingReleases = [
-    Album(title: 'Álbum 1', artist: 'Artista 1', coverUrl: ''),
-    Album(title: 'Álbum 2', artist: 'Artista 2', coverUrl: ''),
-    Album(title: 'Álbum 3', artist: 'Artista 3', coverUrl: ''),
-  ];
+  static List<Album> get upcomingReleases => albums;
 
   static final List<Album> missingYou = [
     Album(
-      title: 'Música 1',
-      artist: 'Artista 1',
-      coverUrl: '',
+      title: 'Dark Red',
+      artist: 'Steve Lacy',
+      coverUrl: _darkRedCover,
       type: 'Single',
+      songs: [
+        Song(
+          title: 'Dark Red',
+          artist: 'Steve Lacy',
+          coverUrl: _darkRedCover,
+        ),
+      ],
     ),
     Album(
-      title: 'Música 2',
-      artist: 'Artista 2',
-      coverUrl: '',
+      title: 'For The First Time',
+      artist: 'Black Country, New Road',
+      coverUrl: _forTheFirstTimeCover,
       type: 'Single',
+      songs: [
+        Song(
+          title: 'For The First Time',
+          artist: 'Black Country, New Road',
+          coverUrl: _forTheFirstTimeCover,
+        ),
+      ],
     ),
     Album(
-      title: 'Música 3',
-      artist: 'Artista 3',
-      coverUrl: '',
+      title: 'Heart-Shaped Box',
+      artist: 'Nirvana',
+      coverUrl: _heartShapedBoxCover,
       type: 'Single',
+      songs: [
+        Song(
+          title: 'Heart-Shaped Box',
+          artist: 'Nirvana',
+          coverUrl: _heartShapedBoxCover,
+        ),
+      ],
     ),
   ];
 
@@ -49,50 +157,42 @@ class MockData {
     Song(
       title: 'Lithium',
       artist: 'Nirvana',
-      coverUrl:
-          'https://img2.migalhas.com.br/_MEDPROC_/https__img.migalhas.com.br__SL__gf_base__SL__empresas__SL__MIGA__SL__imagens__SL__2022__SL__01__SL__04__SL__56c5333d-e60d-41b3-a635-cbaa6bd54487.jpg._PROC_CP65.jpg',
+      coverUrl: _nevermindCover,
     ),
     Song(
       title: 'Heart-Shaped Box',
       artist: 'Nirvana',
-      coverUrl:
-          'https://americanas.vtexassets.com/arquivos/ids/4272412-768-auto/7464572582_1_xlarge.webp?v=638751244351170000&quality=9',
+      coverUrl: _heartShapedBoxCover,
     ),
     Song(
       title: 'Dark Red',
       artist: 'Steve Lacy',
-      coverUrl:
-          'https://cdn-images.dzcdn.net/images/cover/19e761f5efadd86098265258cb4e3615/0x1900-000000-80-0-0.jpg',
+      coverUrl: _darkRedCover,
     ),
     Song(
       title: 'For The First Time',
       artist: 'Black Country, New Road',
-      coverUrl:
-          'https://akamai.sscdn.co/uploadfile/letras/albuns/f/2/8/b/574461492692160.jpg',
+      coverUrl: _forTheFirstTimeCover,
     ),
     Song(
       title: 'Smells Like Teen Spirit',
       artist: 'Nirvana',
-      coverUrl:
-          'https://upload.wikimedia.org/wikipedia/en/b/b7/NirvanaNevermindalbumcover.jpg',
+      coverUrl: _nevermindCover,
     ),
     Song(
       title: 'Bohemian Rhapsody',
       artist: 'Queen',
-      coverUrl:
-          'https://upload.wikimedia.org/wikipedia/en/4/4d/Queen_A_Night_At_The_Opera.png',
-    ),
-    Song(
-      title: 'Imagine',
-      artist: 'John Lennon',
-      coverUrl:
-          'https://upload.wikimedia.org/wikipedia/en/6/69/JohnLennonimagine.jpg',
+      coverUrl: _operaCover,
     ),
     Song(
       title: 'Hotel California',
       artist: 'Eagles',
-      coverUrl:
-          'https://upload.wikimedia.org/wikipedia/en/4/49/Hotelcalifornia.jpg',
+      coverUrl: _hotelCover,
+    ),
+    Song(
+      title: 'Come As You Are',
+      artist: 'Nirvana',
+      coverUrl: _nevermindCover,
     ),
   ];
 
@@ -158,29 +258,54 @@ class MockData {
       icon: Icons.favorite,
     ),
     LibraryItem(
-      title: 'Música 1',
-      subtitle: 'Playlist · Você',
-      type: LibraryItemType.playlist,
+      title: 'Nevermind',
+      subtitle: 'Álbum · Nirvana',
+      type: LibraryItemType.album,
     ),
     LibraryItem(
-      title: 'Artista 1',
+      title: 'Queen',
       subtitle: 'Artista',
       type: LibraryItemType.artista,
     ),
     LibraryItem(
-      title: 'Álbum 1',
-      subtitle: 'Álbum · Artista 1',
+      title: 'A Night at the Opera',
+      subtitle: 'Álbum · Queen',
       type: LibraryItemType.album,
     ),
     LibraryItem(
-      title: 'Podcast 1',
-      subtitle: 'Podcast · Apresentador 1',
-      type: LibraryItemType.podcast,
+      title: 'Hotel California',
+      subtitle: 'Álbum · Eagles',
+      type: LibraryItemType.album,
     ),
     LibraryItem(
-      title: 'Música 2',
-      subtitle: 'Playlist · Spotify',
-      type: LibraryItemType.playlist,
+      title: 'Flow Podcast',
+      subtitle: 'Podcast · Bruno Aiub',
+      type: LibraryItemType.podcast,
     ),
   ];
+
+  static List<Song> get allSongs {
+    final seen = <String>{};
+    final result = <Song>[];
+
+    void add(Song song) {
+      final key = '${song.title}|${song.artist}';
+      if (seen.add(key)) result.add(song);
+    }
+
+    for (final song in likedSongs) {
+      add(song);
+    }
+    for (final album in albums) {
+      for (final song in album.songs) {
+        add(song);
+      }
+    }
+    for (final album in missingYou) {
+      for (final song in album.songs) {
+        add(song);
+      }
+    }
+    return result;
+  }
 }
