@@ -12,7 +12,7 @@
   ![Dart](https://img.shields.io/badge/Dart-%5E3.11.4-0175C2?logo=dart&logoColor=white)
   ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20Desktop-lightgrey)
   ![Material Design](https://img.shields.io/badge/Material%20Design-3-757575?logo=materialdesign&logoColor=white)
-  ![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+  ![Status](https://img.shields.io/badge/Status-Concluido-green)
   ![License](https://img.shields.io/badge/License-MIT-green)
   ![Last Commit](https://img.shields.io/github/last-commit/joaogbrufino/clone-spotify)
   ![Repo Size](https://img.shields.io/github/repo-size/joaogbrufino/clone-spotify)
