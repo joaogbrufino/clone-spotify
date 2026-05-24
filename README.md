@@ -200,15 +200,6 @@ Não há integração com serviços externos, *back-end* ou *API* do Spotify. A 
 - Conteúdo estático, não editável em tempo de execução.
 - Cobertura de testes restrita ao *boilerplate* gerado pelo Flutter.
 
-## Trabalhos Futuros
-
-- Integração com a *Web API* oficial do Spotify para consumo de dados reais.
-- Implementação de reprodução de áudio mediante o pacote `just_audio` ou equivalente.
-- Adoção de soluções de gerenciamento de estado mais robustas (`Riverpod`, `Bloc`).
-- Inclusão de testes unitários, de integração e *golden tests*.
-- Internacionalização (i18n) e suporte a múltiplos idiomas.
-- Implementação de cache local com `hive` ou `sqflite`.
-
 ## Referências
 
 - Flutter Documentation. Disponível em: <https://docs.flutter.dev>.
